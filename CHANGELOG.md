@@ -2,7 +2,11 @@
 
 ## [Unreleased]
 
+## [0.1.6] - 2026-12-26
+
 - Compatibility: accept DeepSeek Harness 0.3.x in `engines.dsh` (`<0.3.0` widened to `<0.4.0-0`); 0.2.x support unchanged.
+
+- fix(deps): widen @deepseek-ai/cordis peer range to cover 4.2.2-alpha.3
 
 ## [0.1.5] - 2026-11-22
 

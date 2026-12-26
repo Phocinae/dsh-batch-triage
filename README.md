@@ -29,7 +29,7 @@ Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
 ## Quick start
 
 ```sh
-dsh plugin --profile web add dsh-batch-triage@0.1.5
+dsh plugin --profile web add dsh-batch-triage@0.1.6
 ```
 
 batch_triage is now available; Rules place the tickets they can; anything they cannot place is returned as `needs_review` — never quietly filed as routine.
