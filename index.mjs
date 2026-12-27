@@ -60,17 +60,42 @@ export function createPlugin(ctx, options = {}) {
   const config = resolveConfig(options)
   const logger = typeof ctx.logger === 'object' && ctx.logger !== null ? ctx.logger : null
 
+  const tools = createTools(config, logger)
   ctx.inject(['tools'], (toolCtx) => {
-    for (const tool of createTools(config, logger)) {
-      toolCtx.tools.register(tool)
+    const registerTools = () => {
+      const disposers = []
+      for (const tool of tools) {
+        const dispose = toolCtx.tools.register(tool)
+        if (typeof dispose === 'function') disposers.push(dispose)
+      }
+      return () => {
+        for (let i = disposers.length - 1; i >= 0; i -= 1) {
+          disposers[i]()
+        }
+      }
+    }
+    if (typeof toolCtx.effect === 'function') {
+      toolCtx.effect(registerTools, 'dsh-batch-triage: tools')
+    } else {
+      registerTools()
     }
   })
 
   ctx.inject(['skills'], (skillCtx) => {
-    skillCtx.skills.register(createSkill(config))
+    const registerSkill = () => {
+      const dispose = skillCtx.skills.register(createSkill(config))
+      return () => {
+        if (typeof dispose === 'function') dispose()
+      }
+    }
+    if (typeof skillCtx.effect === 'function') {
+      skillCtx.effect(registerSkill, 'dsh-batch-triage: skill')
+    } else {
+      registerSkill()
+    }
   })
 
-  return { config, toolNames: createTools(config, logger).map((tool) => tool.name) }
+  return { config, toolNames: tools.map((tool) => tool.name) }
 }
 
 export default createPlugin
