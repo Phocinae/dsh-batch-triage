@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.1.7] - 2027-01-02
+
+- Docs: standardize the 11-language READMEs, market docs, and documentation gate.
+- Release: patch version bump.
+
 ## [0.1.6] - 2026-12-26
 
 - Compatibility: accept DeepSeek Harness 0.3.x in `engines.dsh` (`<0.3.0` widened to `<0.4.0-0`); 0.2.x support unchanged.
