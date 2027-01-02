@@ -81,7 +81,16 @@ const REQUIRED = [
   'skills/batch-triage/SKILL.md',
   'cordis.patch.yml',
   'README.md',
-  'README-zh.md',
+  'README-zh-TW.md',
+  'README-en.md',
+  'README-ja.md',
+  'README-ko.md',
+  'README-hi.md',
+  'README-es.md',
+  'README-pt.md',
+  'README-fr.md',
+  'README-de.md',
+  'README-ru.md',
   'ARCHITECTURE.md',
   'CHANGELOG.md',
   'LICENSE',
@@ -95,6 +104,8 @@ for (const rel of REQUIRED) {
   const covered = files.some((entry) => rel === entry || rel.startsWith(`${entry}/`))
   check(`files[] covers ${rel}`, covered, `"${rel}" would not travel with the package`)
 }
+check('legacy README-zh.md remains on disk', existsSync(join(ROOT, 'README-zh.md')))
+check('files[] excludes legacy README-zh.md', !files.includes('README-zh.md'))
 check('files[] does not include tests', !files.some((entry) => entry === 'test'))
 check('files[] does not include scripts', !files.some((entry) => entry === 'scripts'))
 check('files[] declares an explicit allow-list', files.length > 0 && !files.includes('*'))

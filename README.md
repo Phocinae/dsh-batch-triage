@@ -8,7 +8,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
 [![dshfind downloads](https://dshfind.com/api/badge/PerryLink/dsh-batch-triage?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-batch-triage?ref=badge)
 
-[简体中文](README.md) · [English](README-en.md)
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 **规则判掉简单的工单。规则判不了的一律交给人 —— 永远不会被悄悄记成 routine。**
 
@@ -39,6 +39,14 @@ exit 6 modelUnavailable
 ### 装完后第一句试试
 
 > 使用 dsh-batch-triage 对当前工作区执行一次快速检查并输出结构化摘要。
+
+## 快速上手
+
+```sh
+dsh plugin --profile <name> add dsh-batch-triage
+```
+
+安装后即可使用 `batch_triage` 工具：规则先判清楚的工单，判不了的一律返回 `needs_review`，绝不会悄悄记成 `routine`。
 
 ## 为什么规则在先
 
@@ -240,6 +248,24 @@ summary 计入 `budgetRefusals`。**被截断的运行不能读起来像完整�
 所以它只做设计允许的那一件事：让 `needs_review` 的条目升级，**永不降级**。
 一个被接受却毫无效果的选项，比一个被拒绝的选项更糟 —— 调用者会以为检查过了。
 
+## 配置
+
+支持的配置键包括 `maxItems`、`tau`、`modelStateCap`、`tokenCap`、`failOn`、`timeoutMs` 与 `batchSize`：
+
+```yaml
+- insert:
+    - id: batch_triage
+      name: dsh-batch-triage
+      config:
+        maxItems: 64
+        tau: null
+        modelStateCap: null
+        tokenCap: null
+        failOn: any        # any | urgent | none
+        timeoutMs: 20000
+        batchSize: 16
+```
+
 ## 本版**无效**的选项
 
 有四个被接受的键在没有模型层时完全没有效果。它们放在一起说明，
@@ -284,6 +310,10 @@ summary 计入 `budgetRefusals`。**被截断的运行不能读起来像完整�
 同样不在本版：`policyId`（从文件读的命名策略）与 `tokenCap` 的强制执行
 （需要模型回报 `input_tokens`）。两者没有模型层都是空转。
 
+## 环境要求
+
+Node `^22.19.0 || >=24.0.0`。零运行时依赖。`@deepseek-ai/cordis` 为可选 peer。
+
 ## 测试
 
 ```sh
@@ -303,6 +333,10 @@ npm run verify:artifacts   # 检查 npm publish 真正会发出去的东西
 自检**不只查结构，还查行为**：它跑真实的 prefilter，并断言规则表里
 **每一条规则仍然能命中**。一条无法命中的规则，和一条什么都没找到的规则，
 长得一模一样 —— 而这个失败形态在本项目家族里已经发布过两次。
+
+## 许可
+
+Apache-2.0。
 
 ## DSH 兼容性
 

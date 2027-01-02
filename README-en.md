@@ -1,6 +1,6 @@
 # dsh-batch-triage
 
-[简体中文](README.md) · [English](README-en.md)
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 **Rules decide the easy tickets. Anything the rules cannot place is handed to a
 human — never quietly filed as routine.**
@@ -31,7 +31,7 @@ Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
 ## Quick start
 
 ```sh
-dsh plugin --profile web add dsh-batch-triage@0.1.6
+dsh plugin --profile <name> add dsh-batch-triage
 ```
 
 batch_triage is now available; Rules place the tickets they can; anything they cannot place is returned as `needs_review` — never quietly filed as routine.
@@ -273,6 +273,8 @@ was accepted and had no effect would be worse than one that is rejected, because
 the caller would believe something had been checked.
 
 ## Configuration
+
+Supported keys: `maxItems`, `tau`, `modelStateCap`, `tokenCap`, `failOn`, `timeoutMs`, and `batchSize`:
 
 ```yaml
 - insert:

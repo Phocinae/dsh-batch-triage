@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "工单批量分诊（确定性规则优先）",
+    "description": "DeepSeek Harness 确定性优先工单分诊插件：规则预筛分类每条工单，规则无法判定的条目一律归为 needs_review 而绝不悄悄记为 routine。无模型、无服务、不联网。",
+    "detail": "docs/MARKET-zh.md"
+  }
+}

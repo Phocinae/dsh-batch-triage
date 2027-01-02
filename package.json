@@ -21,6 +21,7 @@
     "./lib/prefilter.mjs": "./lib/prefilter.mjs",
     "./lib/exit.mjs": "./lib/exit.mjs",
     "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
     "./package.json": "./package.json"
   },
   "files": [
@@ -29,12 +30,22 @@
     "lib",
     "skills",
     "cordis.patch.yml",
+    "locale/*.json",
+    "docs/*.md",
     "README.md",
-    "README-zh.md",
+    "README-zh-TW.md",
+    "README-en.md",
+    "README-ja.md",
+    "README-ko.md",
+    "README-hi.md",
+    "README-es.md",
+    "README-pt.md",
+    "README-fr.md",
+    "README-de.md",
+    "README-ru.md",
     "ARCHITECTURE.md",
     "CHANGELOG.md",
-    "LICENSE",
-    "README-en.md"
+    "LICENSE"
   ],
   "dsh": {
     "manifestVersion": 1,
@@ -63,8 +74,10 @@
     "dsh": ">=0.2.1-0 <0.5.0-0 || >=0.2.3-0 <0.5.0-0"
   },
   "scripts": {
+    "check": "npm test && npm run verify:artifacts && npm run check:readmes",
     "test": "node --test \"test/*.test.mjs\"",
     "verify:artifacts": "node scripts/verify-artifacts.mjs",
+    "check:readmes": "node scripts/check-readme-sync.mjs",
     "prepack": "npm test && npm run verify:artifacts"
   },
   "peerDependencies": {
